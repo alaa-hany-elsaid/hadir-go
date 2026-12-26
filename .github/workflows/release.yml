@@ -1,0 +1,18 @@
+# Go modules need no registry: the tag is the release. This tests the tag, asks the
+# public Go module proxy to fetch it (so `go get` sees it at once) and creates the
+# GitHub release. No token beyond the workflow's own.
+name: release
+on: { push: { tags: ['v*'] } }
+permissions: { contents: write }
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with: { go-version: 'stable' }
+      - run: go vet ./... && go test ./...
+      - run: grep -q "Version = \"${GITHUB_REF_NAME#v}\"" client.go
+      - run: GOPROXY=https://proxy.golang.org go list -m "github.com/${GITHUB_REPOSITORY}@${GITHUB_REF_NAME}"
+      - run: gh release create "$GITHUB_REF_NAME" --generate-notes
+        env: { GH_TOKEN: '${{ github.token }}' }
