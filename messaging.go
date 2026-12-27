@@ -7,7 +7,7 @@ import (
 	"net/url"
 )
 
-// Messaging is the messaging part of the Hadir API v1 (16 endpoints).
+// Messaging is the messaging part of the Hadir API v1 (20 endpoints).
 type Messaging struct{ c *Client }
 
 // MessagingPing: Check the key, the workspace and the clock. POST /api/v1/hadir/messaging/ping
@@ -27,17 +27,17 @@ func (r *Messaging) UpsertContact(ctx context.Context, body any, idempotencyKey 
 
 // UpdateContact: Update a contact. PATCH /api/v1/hadir/messaging/contacts/{id}
 func (r *Messaging) UpdateContact(ctx context.Context, id string, body any, idempotencyKey string) (map[string]any, error) {
-	return r.c.Request(ctx, "PATCH", "/messaging/contacts/"+url.PathEscape(id), body, nil, idempotencyKey)
+	return r.c.Request(ctx, "PATCH", "/messaging/contacts/" + url.PathEscape(id), body, nil, idempotencyKey)
 }
 
 // ConversationLabels: Add or remove labels (labels must exist in the workspace). POST /api/v1/hadir/messaging/conversations/{id}/labels
 func (r *Messaging) ConversationLabels(ctx context.Context, id string, body any, idempotencyKey string) (map[string]any, error) {
-	return r.c.Request(ctx, "POST", "/messaging/conversations/"+url.PathEscape(id)+"/labels", body, nil, idempotencyKey)
+	return r.c.Request(ctx, "POST", "/messaging/conversations/" + url.PathEscape(id) + "/labels", body, nil, idempotencyKey)
 }
 
 // AssignConversation: Assign to an agent of the inbox and/or a team (null unassigns). POST /api/v1/hadir/messaging/conversations/{id}/assignment
 func (r *Messaging) AssignConversation(ctx context.Context, id string, body any, idempotencyKey string) (map[string]any, error) {
-	return r.c.Request(ctx, "POST", "/messaging/conversations/"+url.PathEscape(id)+"/assignment", body, nil, idempotencyKey)
+	return r.c.Request(ctx, "POST", "/messaging/conversations/" + url.PathEscape(id) + "/assignment", body, nil, idempotencyKey)
 }
 
 // CreateDeal: Create a deal. POST /api/v1/hadir/messaging/deals
@@ -87,5 +87,25 @@ func (r *Messaging) SubscribeWebhook(ctx context.Context, body any, idempotencyK
 
 // UnsubscribeWebhook: Remove a subscription. DELETE /api/v1/hadir/messaging/webhooks/{id}
 func (r *Messaging) UnsubscribeWebhook(ctx context.Context, id string) (map[string]any, error) {
-	return r.c.Request(ctx, "DELETE", "/messaging/webhooks/"+url.PathEscape(id), nil, nil, "")
+	return r.c.Request(ctx, "DELETE", "/messaging/webhooks/" + url.PathEscape(id), nil, nil, "")
+}
+
+// ListTransferMessages: The transfer messages the merchant's phones forwarded, newest first (needs «رسائل التحويلات» in the plan). GET /api/v1/hadir/messaging/transfer_messages
+func (r *Messaging) ListTransferMessages(ctx context.Context, query url.Values) (map[string]any, error) {
+	return r.c.Request(ctx, "GET", "/messaging/transfer_messages", nil, query, "")
+}
+
+// GetTransferMessage: One transfer message with its text (while kept), each step and the candidate orders. GET /api/v1/hadir/messaging/transfer_messages/{id}
+func (r *Messaging) GetTransferMessage(ctx context.Context, id string) (map[string]any, error) {
+	return r.c.Request(ctx, "GET", "/messaging/transfer_messages/" + url.PathEscape(id), nil, nil, "")
+}
+
+// ListTransferSenders: The senders of transfer messages and their trust, newest first. GET /api/v1/hadir/messaging/transfer_senders
+func (r *Messaging) ListTransferSenders(ctx context.Context) (map[string]any, error) {
+	return r.c.Request(ctx, "GET", "/messaging/transfer_senders", nil, nil, "")
+}
+
+// ListTransferDevices: The phones that forward transfer messages and their trust, newest first. GET /api/v1/hadir/messaging/transfer_devices
+func (r *Messaging) ListTransferDevices(ctx context.Context) (map[string]any, error) {
+	return r.c.Request(ctx, "GET", "/messaging/transfer_devices", nil, nil, "")
 }

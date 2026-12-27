@@ -22,42 +22,42 @@ func (r *Commerce) CommerceStatuses(ctx context.Context) (map[string]any, error)
 
 // GetOrder: An order as Hadir keeps it. GET /api/v1/hadir/commerce/orders/{id}
 func (r *Commerce) GetOrder(ctx context.Context, id string) (map[string]any, error) {
-	return r.c.Request(ctx, "GET", "/commerce/orders/"+url.PathEscape(id), nil, nil, "")
+	return r.c.Request(ctx, "GET", "/commerce/orders/" + url.PathEscape(id), nil, nil, "")
 }
 
 // PutOrder: Create or update an order. PUT /api/v1/hadir/commerce/orders/{id}
 func (r *Commerce) PutOrder(ctx context.Context, id string, body any, idempotencyKey string) (map[string]any, error) {
-	return r.c.Request(ctx, "PUT", "/commerce/orders/"+url.PathEscape(id), body, nil, idempotencyKey)
+	return r.c.Request(ctx, "PUT", "/commerce/orders/" + url.PathEscape(id), body, nil, idempotencyKey)
 }
 
 // SetOrderStatus: Change only the status of an order already sent. POST /api/v1/hadir/commerce/orders/{id}/status
 func (r *Commerce) SetOrderStatus(ctx context.Context, id string, body any, idempotencyKey string) (map[string]any, error) {
-	return r.c.Request(ctx, "POST", "/commerce/orders/"+url.PathEscape(id)+"/status", body, nil, idempotencyKey)
+	return r.c.Request(ctx, "POST", "/commerce/orders/" + url.PathEscape(id) + "/status", body, nil, idempotencyKey)
 }
 
 // GetCart: A cart as Hadir keeps it. GET /api/v1/hadir/commerce/carts/{id}
 func (r *Commerce) GetCart(ctx context.Context, id string) (map[string]any, error) {
-	return r.c.Request(ctx, "GET", "/commerce/carts/"+url.PathEscape(id), nil, nil, "")
+	return r.c.Request(ctx, "GET", "/commerce/carts/" + url.PathEscape(id), nil, nil, "")
 }
 
 // PutCart: An abandoned cart, with the customer's consent to a reminder. PUT /api/v1/hadir/commerce/carts/{id}
 func (r *Commerce) PutCart(ctx context.Context, id string, body any, idempotencyKey string) (map[string]any, error) {
-	return r.c.Request(ctx, "PUT", "/commerce/carts/"+url.PathEscape(id), body, nil, idempotencyKey)
+	return r.c.Request(ctx, "PUT", "/commerce/carts/" + url.PathEscape(id), body, nil, idempotencyKey)
 }
 
 // CartRecovered: The customer bought the cart; pending reminders are cancelled. POST /api/v1/hadir/commerce/carts/{id}/recovered
 func (r *Commerce) CartRecovered(ctx context.Context, id string, body any, idempotencyKey string) (map[string]any, error) {
-	return r.c.Request(ctx, "POST", "/commerce/carts/"+url.PathEscape(id)+"/recovered", body, nil, idempotencyKey)
+	return r.c.Request(ctx, "POST", "/commerce/carts/" + url.PathEscape(id) + "/recovered", body, nil, idempotencyKey)
 }
 
 // PutCustomer: A customer, as a Hadir contact. PUT /api/v1/hadir/commerce/customers/{id}
 func (r *Commerce) PutCustomer(ctx context.Context, id string, body any, idempotencyKey string) (map[string]any, error) {
-	return r.c.Request(ctx, "PUT", "/commerce/customers/"+url.PathEscape(id), body, nil, idempotencyKey)
+	return r.c.Request(ctx, "PUT", "/commerce/customers/" + url.PathEscape(id), body, nil, idempotencyKey)
 }
 
 // PutProduct: A product, for «حاضر AI» answers and back-in-stock reminders. PUT /api/v1/hadir/commerce/products/{id}
 func (r *Commerce) PutProduct(ctx context.Context, id string, body any, idempotencyKey string) (map[string]any, error) {
-	return r.c.Request(ctx, "PUT", "/commerce/products/"+url.PathEscape(id), body, nil, idempotencyKey)
+	return r.c.Request(ctx, "PUT", "/commerce/products/" + url.PathEscape(id), body, nil, idempotencyKey)
 }
 
 // CommerceBatch: Up to 100 writes in one request. POST /api/v1/hadir/commerce/batch

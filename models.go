@@ -9,187 +9,250 @@ type ErrorBody struct {
 
 // KeyFacts is a Hadir API v1 schema.
 type KeyFacts struct {
-	Prefix string   `json:"prefix,omitempty"`
+	Prefix string `json:"prefix,omitempty"`
 	Scopes []string `json:"scopes,omitempty"`
 }
 
 // OrderInput is a Hadir API v1 schema.
 type OrderInput struct {
-	Number   string           `json:"number,omitempty"`
-	Status   string           `json:"status,omitempty"`
-	PlacedAt string           `json:"placed_at,omitempty"`
-	Currency string           `json:"currency,omitempty"`
-	Totals   map[string]any   `json:"totals,omitempty"`
-	Payment  map[string]any   `json:"payment,omitempty"`
-	Customer *CustomerInput   `json:"customer,omitempty"`
-	Shipping map[string]any   `json:"shipping,omitempty"`
-	Items    []map[string]any `json:"items,omitempty"`
-	URL      string           `json:"url,omitempty"`
-	Note     string           `json:"note,omitempty"`
+	Number string `json:"number,omitempty"`
+	Status string `json:"status,omitempty"`
+	PlacedAt string `json:"placed_at,omitempty"`
+	Currency string `json:"currency,omitempty"`
+	Totals map[string]any `json:"totals,omitempty"`
+	Payment map[string]any `json:"payment,omitempty"`
+	Customer *CustomerInput `json:"customer,omitempty"`
+	Shipping map[string]any `json:"shipping,omitempty"`
+	Items []map[string]any `json:"items,omitempty"`
+	URL string `json:"url,omitempty"`
+	Note string `json:"note,omitempty"`
 }
 
 // Order is a Hadir API v1 schema.
 type Order struct {
-	ID             string           `json:"id,omitempty"`
-	Number         string           `json:"number,omitempty"`
-	Status         string           `json:"status,omitempty"`
-	ExternalStatus string           `json:"external_status,omitempty"`
-	PlacedAt       string           `json:"placed_at,omitempty"`
-	Currency       string           `json:"currency,omitempty"`
-	Totals         map[string]any   `json:"totals,omitempty"`
-	Payment        map[string]any   `json:"payment,omitempty"`
-	Customer       map[string]any   `json:"customer,omitempty"`
-	Shipping       map[string]any   `json:"shipping,omitempty"`
-	Items          []map[string]any `json:"items,omitempty"`
-	URL            string           `json:"url,omitempty"`
-	ContactID      int64            `json:"contact_id,omitempty"`
-	UpdatedAt      string           `json:"updated_at,omitempty"`
+	ID string `json:"id,omitempty"`
+	Number string `json:"number,omitempty"`
+	Status string `json:"status,omitempty"`
+	ExternalStatus string `json:"external_status,omitempty"`
+	PlacedAt string `json:"placed_at,omitempty"`
+	Currency string `json:"currency,omitempty"`
+	Totals map[string]any `json:"totals,omitempty"`
+	Payment map[string]any `json:"payment,omitempty"`
+	Customer map[string]any `json:"customer,omitempty"`
+	Shipping map[string]any `json:"shipping,omitempty"`
+	Items []map[string]any `json:"items,omitempty"`
+	URL string `json:"url,omitempty"`
+	ContactID int64 `json:"contact_id,omitempty"`
+	UpdatedAt string `json:"updated_at,omitempty"`
 }
 
 // CartInput is a Hadir API v1 schema.
 type CartInput struct {
-	Consent     bool             `json:"consent,omitempty"`
-	Customer    *CustomerInput   `json:"customer,omitempty"`
-	Total       string           `json:"total,omitempty"`
-	Currency    string           `json:"currency,omitempty"`
-	CheckoutURL string           `json:"checkout_url,omitempty"`
-	AbandonedAt string           `json:"abandoned_at,omitempty"`
-	Items       []map[string]any `json:"items,omitempty"`
+	Consent bool `json:"consent,omitempty"`
+	Customer *CustomerInput `json:"customer,omitempty"`
+	Total string `json:"total,omitempty"`
+	Currency string `json:"currency,omitempty"`
+	CheckoutURL string `json:"checkout_url,omitempty"`
+	AbandonedAt string `json:"abandoned_at,omitempty"`
+	Items []map[string]any `json:"items,omitempty"`
 }
 
 // Cart is a Hadir API v1 schema.
 type Cart struct {
-	ID          string           `json:"id,omitempty"`
-	Status      string           `json:"status,omitempty"`
-	Total       string           `json:"total,omitempty"`
-	Currency    string           `json:"currency,omitempty"`
-	CheckoutURL string           `json:"checkout_url,omitempty"`
-	Items       []map[string]any `json:"items,omitempty"`
-	Customer    map[string]any   `json:"customer,omitempty"`
-	AbandonedAt string           `json:"abandoned_at,omitempty"`
-	RecoveredAt string           `json:"recovered_at,omitempty"`
-	OrderID     string           `json:"order_id,omitempty"`
-	ContactID   int64            `json:"contact_id,omitempty"`
+	ID string `json:"id,omitempty"`
+	Status string `json:"status,omitempty"`
+	Total string `json:"total,omitempty"`
+	Currency string `json:"currency,omitempty"`
+	CheckoutURL string `json:"checkout_url,omitempty"`
+	Items []map[string]any `json:"items,omitempty"`
+	Customer map[string]any `json:"customer,omitempty"`
+	AbandonedAt string `json:"abandoned_at,omitempty"`
+	RecoveredAt string `json:"recovered_at,omitempty"`
+	OrderID string `json:"order_id,omitempty"`
+	ContactID int64 `json:"contact_id,omitempty"`
 }
 
 // CustomerInput is At least a phone or an email.
 type CustomerInput struct {
-	ID    string `json:"id,omitempty"`
-	Name  string `json:"name,omitempty"`
+	ID string `json:"id,omitempty"`
+	Name string `json:"name,omitempty"`
 	Phone string `json:"phone,omitempty"`
 	Email string `json:"email,omitempty"`
 }
 
 // ProductInput is a Hadir API v1 schema.
 type ProductInput struct {
-	Name          string `json:"name,omitempty"`
-	NameEn        string `json:"name_en,omitempty"`
-	Price         string `json:"price,omitempty"`
-	SalePrice     string `json:"sale_price,omitempty"`
-	Currency      string `json:"currency,omitempty"`
-	InStock       bool   `json:"in_stock,omitempty"`
-	StockQuantity int64  `json:"stock_quantity,omitempty"`
-	URL           string `json:"url,omitempty"`
-	ImageURL      string `json:"image_url,omitempty"`
-	Sku           string `json:"sku,omitempty"`
-	Published     bool   `json:"published,omitempty"`
+	Name string `json:"name,omitempty"`
+	NameEn string `json:"name_en,omitempty"`
+	Price string `json:"price,omitempty"`
+	SalePrice string `json:"sale_price,omitempty"`
+	Currency string `json:"currency,omitempty"`
+	InStock bool `json:"in_stock,omitempty"`
+	StockQuantity int64 `json:"stock_quantity,omitempty"`
+	URL string `json:"url,omitempty"`
+	ImageURL string `json:"image_url,omitempty"`
+	Sku string `json:"sku,omitempty"`
+	Published bool `json:"published,omitempty"`
 }
 
 // ContactInput is a Hadir API v1 schema.
 type ContactInput struct {
-	Name             string         `json:"name,omitempty"`
-	Phone            string         `json:"phone,omitempty"`
-	Email            string         `json:"email,omitempty"`
-	Identifier       string         `json:"identifier,omitempty"`
+	Name string `json:"name,omitempty"`
+	Phone string `json:"phone,omitempty"`
+	Email string `json:"email,omitempty"`
+	Identifier string `json:"identifier,omitempty"`
 	CustomAttributes map[string]any `json:"custom_attributes,omitempty"`
 }
 
 // Contact is a Hadir API v1 schema.
 type Contact struct {
-	ID         int64  `json:"id,omitempty"`
-	Name       string `json:"name,omitempty"`
-	Phone      string `json:"phone,omitempty"`
-	Email      string `json:"email,omitempty"`
+	ID int64 `json:"id,omitempty"`
+	Name string `json:"name,omitempty"`
+	Phone string `json:"phone,omitempty"`
+	Email string `json:"email,omitempty"`
 	Identifier string `json:"identifier,omitempty"`
-	CreatedAt  string `json:"created_at,omitempty"`
+	CreatedAt string `json:"created_at,omitempty"`
 }
 
 // Conversation is a Hadir API v1 schema.
 type Conversation struct {
-	ID             int64    `json:"id,omitempty"`
-	InboxID        int64    `json:"inbox_id,omitempty"`
-	Channel        string   `json:"channel,omitempty"`
-	Status         string   `json:"status,omitempty"`
-	ContactID      int64    `json:"contact_id,omitempty"`
-	AssigneeID     int64    `json:"assignee_id,omitempty"`
-	TeamID         int64    `json:"team_id,omitempty"`
-	Labels         []string `json:"labels,omitempty"`
-	CreatedAt      string   `json:"created_at,omitempty"`
-	LastActivityAt string   `json:"last_activity_at,omitempty"`
+	ID int64 `json:"id,omitempty"`
+	InboxID int64 `json:"inbox_id,omitempty"`
+	Channel string `json:"channel,omitempty"`
+	Status string `json:"status,omitempty"`
+	ContactID int64 `json:"contact_id,omitempty"`
+	AssigneeID int64 `json:"assignee_id,omitempty"`
+	TeamID int64 `json:"team_id,omitempty"`
+	Labels []string `json:"labels,omitempty"`
+	CreatedAt string `json:"created_at,omitempty"`
+	LastActivityAt string `json:"last_activity_at,omitempty"`
 }
 
 // Message is a Hadir API v1 schema.
 type Message struct {
-	ID             int64  `json:"id,omitempty"`
-	ConversationID int64  `json:"conversation_id,omitempty"`
-	Type           string `json:"type,omitempty"`
-	Status         string `json:"status,omitempty"`
-	CreatedAt      string `json:"created_at,omitempty"`
+	ID int64 `json:"id,omitempty"`
+	ConversationID int64 `json:"conversation_id,omitempty"`
+	Type string `json:"type,omitempty"`
+	Status string `json:"status,omitempty"`
+	CreatedAt string `json:"created_at,omitempty"`
+	ChannelUsed string `json:"channel_used,omitempty"`
+	FallbackReason string `json:"fallback_reason,omitempty"`
 }
 
 // Deal is a Hadir API v1 schema.
 type Deal struct {
-	ID         int64  `json:"id,omitempty"`
-	Title      string `json:"title,omitempty"`
-	Status     string `json:"status,omitempty"`
-	PipelineID int64  `json:"pipeline_id,omitempty"`
-	StageID    int64  `json:"stage_id,omitempty"`
-	ValueMinor int64  `json:"value_minor,omitempty"`
-	Currency   string `json:"currency,omitempty"`
-	ContactID  int64  `json:"contact_id,omitempty"`
-	OwnerID    int64  `json:"owner_id,omitempty"`
-	CreatedAt  string `json:"created_at,omitempty"`
+	ID int64 `json:"id,omitempty"`
+	Title string `json:"title,omitempty"`
+	Status string `json:"status,omitempty"`
+	PipelineID int64 `json:"pipeline_id,omitempty"`
+	StageID int64 `json:"stage_id,omitempty"`
+	ValueMinor int64 `json:"value_minor,omitempty"`
+	Currency string `json:"currency,omitempty"`
+	ContactID int64 `json:"contact_id,omitempty"`
+	OwnerID int64 `json:"owner_id,omitempty"`
+	CreatedAt string `json:"created_at,omitempty"`
 }
 
 // Task is a Hadir API v1 schema.
 type Task struct {
-	ID             int64  `json:"id,omitempty"`
-	Title          string `json:"title,omitempty"`
-	Status         string `json:"status,omitempty"`
-	DueAt          string `json:"due_at,omitempty"`
-	ContactID      int64  `json:"contact_id,omitempty"`
-	ConversationID int64  `json:"conversation_id,omitempty"`
-	DealID         int64  `json:"deal_id,omitempty"`
-	AssigneeID     int64  `json:"assignee_id,omitempty"`
+	ID int64 `json:"id,omitempty"`
+	Title string `json:"title,omitempty"`
+	Status string `json:"status,omitempty"`
+	DueAt string `json:"due_at,omitempty"`
+	ContactID int64 `json:"contact_id,omitempty"`
+	ConversationID int64 `json:"conversation_id,omitempty"`
+	DealID int64 `json:"deal_id,omitempty"`
+	AssigneeID int64 `json:"assignee_id,omitempty"`
 }
 
 // Appointment is a Hadir API v1 schema.
 type Appointment struct {
-	ID                int64  `json:"id,omitempty"`
-	Status            string `json:"status,omitempty"`
-	StartsAt          string `json:"starts_at,omitempty"`
-	EndsAt            string `json:"ends_at,omitempty"`
-	AppointmentTypeID int64  `json:"appointment_type_id,omitempty"`
-	ContactID         int64  `json:"contact_id,omitempty"`
-	AgentID           int64  `json:"agent_id,omitempty"`
+	ID int64 `json:"id,omitempty"`
+	Status string `json:"status,omitempty"`
+	StartsAt string `json:"starts_at,omitempty"`
+	EndsAt string `json:"ends_at,omitempty"`
+	AppointmentTypeID int64 `json:"appointment_type_id,omitempty"`
+	ContactID int64 `json:"contact_id,omitempty"`
+	AgentID int64 `json:"agent_id,omitempty"`
 }
 
 // Webhook is a Hadir API v1 schema.
 type Webhook struct {
-	ID       int64    `json:"id,omitempty"`
-	URL      string   `json:"url,omitempty"`
-	Name     string   `json:"name,omitempty"`
-	Events   []string `json:"events,omitempty"`
-	Disabled bool     `json:"disabled,omitempty"`
-	Secret   string   `json:"secret,omitempty"`
+	ID int64 `json:"id,omitempty"`
+	URL string `json:"url,omitempty"`
+	Name string `json:"name,omitempty"`
+	Events []string `json:"events,omitempty"`
+	Disabled bool `json:"disabled,omitempty"`
+	Secret string `json:"secret,omitempty"`
 }
 
 // EventEnvelope is a Hadir API v1 schema.
 type EventEnvelope struct {
-	Event      string         `json:"event,omitempty"`
-	ApiVersion string         `json:"api_version,omitempty"`
-	ID         string         `json:"id,omitempty"`
-	OccurredAt string         `json:"occurred_at,omitempty"`
-	Account    map[string]any `json:"account,omitempty"`
-	Store      map[string]any `json:"store,omitempty"`
+	Event string `json:"event,omitempty"`
+	ApiVersion string `json:"api_version,omitempty"`
+	ID string `json:"id,omitempty"`
+	OccurredAt string `json:"occurred_at,omitempty"`
+	Account map[string]any `json:"account,omitempty"`
+	Store map[string]any `json:"store,omitempty"`
+}
+
+// TransferMessage is a Hadir API v1 schema.
+type TransferMessage struct {
+	ID int64 `json:"id,omitempty"`
+	ReceivedAt string `json:"received_at,omitempty"`
+	Sender string `json:"sender,omitempty"`
+	SenderName string `json:"sender_name,omitempty"`
+	MerchantPhone string `json:"merchant_phone,omitempty"`
+	State string `json:"state,omitempty"`
+	Direction string `json:"direction,omitempty"`
+	SenderID int64 `json:"sender_id,omitempty"`
+	SenderTrust any `json:"sender_trust,omitempty"`
+	SenderKind string `json:"sender_kind,omitempty"`
+	DeviceID int64 `json:"device_id,omitempty"`
+	DeviceName string `json:"device_name,omitempty"`
+	DeviceTrust any `json:"device_trust,omitempty"`
+	Amount string `json:"amount,omitempty"`
+	Currency string `json:"currency,omitempty"`
+	PaidAt string `json:"paid_at,omitempty"`
+	Reference string `json:"reference,omitempty"`
+	Counterparty string `json:"counterparty,omitempty"`
+	Via string `json:"via,omitempty"`
+	FieldsSource map[string]any `json:"fields_source,omitempty"`
+	Signals []string `json:"signals,omitempty"`
+	CandidatesCount int64 `json:"candidates_count,omitempty"`
+	PaymentReceiptID int64 `json:"payment_receipt_id,omitempty"`
+	OrderReference string `json:"order_reference,omitempty"`
+	ConversationID int64 `json:"conversation_id,omitempty"`
+	ConfirmedBy string `json:"confirmed_by,omitempty"`
+	ConfirmedAt string `json:"confirmed_at,omitempty"`
+	DuplicateOfID int64 `json:"duplicate_of_id,omitempty"`
+	TextKept bool `json:"text_kept,omitempty"`
+}
+
+// TransferSender is a Hadir API v1 schema.
+type TransferSender struct {
+	ID int64 `json:"id,omitempty"`
+	Sender string `json:"sender,omitempty"`
+	Name string `json:"name,omitempty"`
+	Kind string `json:"kind,omitempty"`
+	Trust string `json:"trust,omitempty"`
+	MessagesCount int64 `json:"messages_count,omitempty"`
+	FirstSeenAt string `json:"first_seen_at,omitempty"`
+	LastSeenAt string `json:"last_seen_at,omitempty"`
+	TrustChangedAt string `json:"trust_changed_at,omitempty"`
+	TrustChangedBy string `json:"trust_changed_by,omitempty"`
+	Method string `json:"method,omitempty"`
+}
+
+// TransferDevice is a Hadir API v1 schema.
+type TransferDevice struct {
+	ID int64 `json:"id,omitempty"`
+	DeviceKey string `json:"device_key,omitempty"`
+	Name string `json:"name,omitempty"`
+	Trust string `json:"trust,omitempty"`
+	MessagesCount int64 `json:"messages_count,omitempty"`
+	FirstSeenAt string `json:"first_seen_at,omitempty"`
+	LastSeenAt string `json:"last_seen_at,omitempty"`
+	TrustChangedAt string `json:"trust_changed_at,omitempty"`
+	TrustChangedBy string `json:"trust_changed_by,omitempty"`
 }
