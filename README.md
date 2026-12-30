@@ -31,6 +31,24 @@ _ = hadirchat.Decode(answer["order"], &order)
 _, err = c.Messaging.SendMessage(ctx, map[string]any{"conversation_id": 1842, "text": "أهلًا سارة، طلبك خرج للتوصيل اليوم."}, "")
 ```
 
+## Accounting
+
+Read invoices, balances and payments from the accounting systems connected to Hadir (Odoo, ERPNext, Daftra, Qoyod, Zoho Books) with an **accounting** key, and record a payment on an invoice with a write key. **Writes work for Odoo and ERPNext only, for now.**
+
+```go
+conns, _ := client.Accounting.ListAccountingConnections(ctx)
+// pick the Odoo or ERPNext connection from conns, then:
+balance, _ := client.Accounting.GetAccountingBalance(ctx, connID, customerID)
+_ = balance
+
+// Always pass your own idempotency key for a payment, and reuse it on a retry:
+// a 503 system_unavailable means it may have been written.
+_, err := client.Accounting.RecordAccountingPayment(ctx, connID, "INV/2026/00013",
+	map[string]any{"amount_minor": 35000, "currency": "SAR", "reference": "FT2612300001"}, "bank-FT2612300001")
+```
+
+Docs: <https://hadir.chat/en/developers/accounting>
+
 ## Errors
 
 Refusals return `*hadirchat.Error`. Branch on `Code` (`validation_failed`, `outside_window`, `template_daily_cap`, …);
@@ -51,7 +69,7 @@ event, err := hadirchat.ConstructEvent(raw, r.Header.Get("X-Hadir-Timestamp"), r
 
 ## بالعربية
 
-مكتبة رسمية لواجهة حاضر البرمجية (الإصدار الأول): التجارة (متجرك أو نظامك الخاص) والمراسلة (الأتمتة). توقّع كل استدعاء،
+مكتبة رسمية لواجهة حاضر البرمجية (الإصدار الأول): التجارة (متجرك أو نظامك الخاص) والمراسلة (الأتمتة) والمحاسبة (الفواتير والأرصدة والدفعات؛ الكتابة حاليًا في Odoo وERPNext فقط). توقّع كل استدعاء،
 وتعيد محاولة عمليات الكتابة بأمان بقيمة `Idempotency-Key` نفسها، وتتحقق من الإشعارات الراجعة والأحداث التي يرسلها حاضر.
 
 - التوثيق بالعربية: <https://hadir.chat/ar/developers>

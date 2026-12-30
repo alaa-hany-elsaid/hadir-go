@@ -147,3 +147,36 @@ func TestWebhookVerification(t *testing.T) {
 		t.Fatal("bad signature accepted")
 	}
 }
+
+func TestAccountingPaymentSignedUnderAccountingWithCallersKey(t *testing.T) {
+	f := &fake{steps: []step{{status: 201, body: `{"payment":{"id":"PBNK1/2026/00004","duplicate":false}}`}}}
+	answer, err := client(f).Accounting.RecordAccountingPayment(context.Background(), "7", "INV/2026/00013",
+		map[string]any{"amount_minor": 35000, "currency": "SAR", "reference": "FT1"}, "bank-FT1")
+	if err != nil {
+		t.Fatal(err)
+	}
+	r, body := f.reqs[0], f.bodies[0]
+	path := "/api/v1/hadir/accounting/connections/7/invoices/INV%2F2026%2F00013/payments"
+	if r.URL.EscapedPath() != path || r.Method != "POST" {
+		t.Fatalf("unexpected %s %s", r.Method, r.URL.EscapedPath())
+	}
+	if r.Header.Get("Idempotency-Key") != "bank-FT1" {
+		t.Fatalf("idempotency key %q", r.Header.Get("Idempotency-Key"))
+	}
+	if got, want := r.Header.Get("X-Hadir-Signature"), hm("test-secret", r.Header.Get("X-Hadir-Timestamp")+".POST."+path+"."+body); got != want {
+		t.Fatalf("signature %s != %s", got, want)
+	}
+	if p, ok := answer["payment"].(map[string]any); !ok || p["duplicate"] != false {
+		t.Fatalf("answer %v", answer)
+	}
+}
+
+func TestAccountingCustomerSearchSendsOneFilter(t *testing.T) {
+	f := &fake{steps: []step{{status: 200, body: `{"customers":[]}`}}}
+	if _, err := client(f).Accounting.FindAccountingCustomers(context.Background(), "7", url.Values{"phone": {"+966500000009"}}); err != nil {
+		t.Fatal(err)
+	}
+	if q := f.reqs[0].URL.RawQuery; q != "phone=%2B966500000009" {
+		t.Fatalf("query %q", q)
+	}
+}

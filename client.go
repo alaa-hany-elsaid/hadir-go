@@ -35,6 +35,8 @@ type Client struct {
 	clock       func() int64
 	Commerce    *Commerce
 	Messaging   *Messaging
+	// Accounting reads invoices, balances and payments from the connected accounting systems; writes work for Odoo and ERPNext only.
+	Accounting *Accounting
 }
 
 // Option configures a Client.
@@ -55,6 +57,7 @@ func New(key, secret string, opts ...Option) *Client {
 	}
 	c.Commerce = &Commerce{c: c}
 	c.Messaging = &Messaging{c: c}
+	c.Accounting = &Accounting{c: c}
 	return c
 }
 

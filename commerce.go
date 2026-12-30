@@ -15,6 +15,11 @@ func (r *Commerce) CommercePing(ctx context.Context, idempotencyKey string) (map
 	return r.c.Request(ctx, "POST", "/commerce/ping", nil, nil, idempotencyKey)
 }
 
+// CommercePingWithBody: Check the key, the store and the clock, with its optional body. POST /api/v1/hadir/commerce/ping
+func (r *Commerce) CommercePingWithBody(ctx context.Context, body any, idempotencyKey string) (map[string]any, error) {
+	return r.c.Request(ctx, "POST", "/commerce/ping", body, nil, idempotencyKey)
+}
+
 // CommerceStatuses: The unified statuses and the store's codes mapped to each. GET /api/v1/hadir/commerce/statuses
 func (r *Commerce) CommerceStatuses(ctx context.Context) (map[string]any, error) {
 	return r.c.Request(ctx, "GET", "/commerce/statuses", nil, nil, "")
@@ -46,7 +51,12 @@ func (r *Commerce) PutCart(ctx context.Context, id string, body any, idempotency
 }
 
 // CartRecovered: The customer bought the cart; pending reminders are cancelled. POST /api/v1/hadir/commerce/carts/{id}/recovered
-func (r *Commerce) CartRecovered(ctx context.Context, id string, body any, idempotencyKey string) (map[string]any, error) {
+func (r *Commerce) CartRecovered(ctx context.Context, id string, idempotencyKey string) (map[string]any, error) {
+	return r.c.Request(ctx, "POST", "/commerce/carts/"+url.PathEscape(id)+"/recovered", nil, nil, idempotencyKey)
+}
+
+// CartRecoveredWithBody: The customer bought the cart; pending reminders are cancelled, with its optional body. POST /api/v1/hadir/commerce/carts/{id}/recovered
+func (r *Commerce) CartRecoveredWithBody(ctx context.Context, id string, body any, idempotencyKey string) (map[string]any, error) {
 	return r.c.Request(ctx, "POST", "/commerce/carts/"+url.PathEscape(id)+"/recovered", body, nil, idempotencyKey)
 }
 

@@ -57,16 +57,26 @@ for tag, ops in groups.items():
         params = re.findall(r"\{(\w+)\}", path)
         args = ["ctx context.Context"] + [f"{lower(pascal(p))} string" for p in params]
         has_body = "requestBody" in op
-        if has_body: args.append("body any")
+        # An optional body (requestBody.required false) keeps the body-less method as it was, so code written before the
+        # body existed still builds; the body goes in a «...WithBody» method next to it (Go has no optional arguments).
+        optional_body = has_body and not op["requestBody"].get("required", False)
+        if has_body and not optional_body: args.append("body any")
         query = [resolve(p) for p in op.get("parameters", []) if resolve(p).get("in") == "query"]
         if query: args.append("query url.Values")
         write = method in ("POST", "PUT", "PATCH")
         if write: args.append("idempotencyKey string")
         path_expr = '"' + re.sub(r"\{(\w+)\}", lambda x: '" + url.PathEscape(' + lower(pascal(x.group(1))) + ') + "', path) + '"'
         path_expr = path_expr.replace(' + ""', "")
-        call = f'r.c.Request(ctx, "{method}", {path_expr}, {"body" if has_body else "nil"}, {"query" if query else "nil"}, {"idempotencyKey" if write else chr(34)*2})'
+        call = f'r.c.Request(ctx, "{method}", {path_expr}, {"body" if has_body and not optional_body else "nil"}, {"query" if query else "nil"}, {"idempotencyKey" if write else chr(34)*2})'
         name = pascal(op["operationId"])
         summary = op.get("summary") or op["operationId"]
         body += f"\n// {name}: {summary}. {method} /api/v1/hadir{path}\nfunc (r *{cls}) {name}({', '.join(args)}) (map[string]any, error) {{\n\treturn {call}\n}}\n"
+        if optional_body:
+            wargs = args[:-1] + ["body any"] + args[-1:] if write else args + ["body any"]
+            wcall = call.replace(f'{path_expr}, nil,', f'{path_expr}, body,', 1)
+            body += f"\n// {name}WithBody: {summary}, with its optional body. {method} /api/v1/hadir{path}\nfunc (r *{cls}) {name}WithBody({', '.join(wargs)}) (map[string]any, error) {{\n\treturn {wcall}\n}}\n"
     (ROOT / f"{tag}.go").write_text(HEADER + '\nimport (\n\t"context"\n\t"net/url"\n)\n\n' + f"// {cls} is the {tag} part of the Hadir API v1 ({len(ops)} endpoints).\ntype {cls} struct{{ c *Client }}\n" + body)
+import shutil, subprocess
+if shutil.which("gofmt"):
+    subprocess.run(["gofmt", "-w", *[str(f) for f in ROOT.glob("*.go")]], check=True)
 print("generated")
