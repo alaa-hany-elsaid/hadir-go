@@ -2,6 +2,15 @@
 
 package hadirchat
 
+// PrivateNote is a Hadir API v1 schema.
+type PrivateNote struct {
+	ID             int64  `json:"id,omitempty"`
+	ConversationID int64  `json:"conversation_id,omitempty"`
+	Content        string `json:"content,omitempty"`
+	Private        bool   `json:"private,omitempty"`
+	CreatedAt      string `json:"created_at,omitempty"`
+}
+
 // ErrorBody is a Hadir API v1 schema.
 type ErrorBody struct {
 	Error map[string]any `json:"error,omitempty"`
@@ -135,6 +144,8 @@ type Message struct {
 	Type           string `json:"type,omitempty"`
 	Status         string `json:"status,omitempty"`
 	CreatedAt      string `json:"created_at,omitempty"`
+	ChannelUsed    string `json:"channel_used,omitempty"`
+	FallbackReason string `json:"fallback_reason,omitempty"`
 }
 
 // Deal is a Hadir API v1 schema.
@@ -192,4 +203,142 @@ type EventEnvelope struct {
 	OccurredAt string         `json:"occurred_at,omitempty"`
 	Account    map[string]any `json:"account,omitempty"`
 	Store      map[string]any `json:"store,omitempty"`
+}
+
+// TransferMessage is a Hadir API v1 schema.
+type TransferMessage struct {
+	ID               int64          `json:"id,omitempty"`
+	ReceivedAt       string         `json:"received_at,omitempty"`
+	Sender           string         `json:"sender,omitempty"`
+	SenderName       string         `json:"sender_name,omitempty"`
+	MerchantPhone    string         `json:"merchant_phone,omitempty"`
+	State            string         `json:"state,omitempty"`
+	Direction        string         `json:"direction,omitempty"`
+	SenderID         int64          `json:"sender_id,omitempty"`
+	SenderTrust      any            `json:"sender_trust,omitempty"`
+	SenderKind       string         `json:"sender_kind,omitempty"`
+	DeviceID         int64          `json:"device_id,omitempty"`
+	DeviceName       string         `json:"device_name,omitempty"`
+	DeviceTrust      any            `json:"device_trust,omitempty"`
+	Amount           string         `json:"amount,omitempty"`
+	Currency         string         `json:"currency,omitempty"`
+	PaidAt           string         `json:"paid_at,omitempty"`
+	Reference        string         `json:"reference,omitempty"`
+	Counterparty     string         `json:"counterparty,omitempty"`
+	Via              string         `json:"via,omitempty"`
+	FieldsSource     map[string]any `json:"fields_source,omitempty"`
+	Signals          []string       `json:"signals,omitempty"`
+	CandidatesCount  int64          `json:"candidates_count,omitempty"`
+	PaymentReceiptID int64          `json:"payment_receipt_id,omitempty"`
+	OrderReference   string         `json:"order_reference,omitempty"`
+	ConversationID   int64          `json:"conversation_id,omitempty"`
+	ConfirmedBy      string         `json:"confirmed_by,omitempty"`
+	ConfirmedAt      string         `json:"confirmed_at,omitempty"`
+	DuplicateOfID    int64          `json:"duplicate_of_id,omitempty"`
+	TextKept         bool           `json:"text_kept,omitempty"`
+	TextRemoved      bool           `json:"text_removed,omitempty"`
+}
+
+// TransferSender is a Hadir API v1 schema.
+type TransferSender struct {
+	ID             int64  `json:"id,omitempty"`
+	Sender         string `json:"sender,omitempty"`
+	Name           string `json:"name,omitempty"`
+	Kind           string `json:"kind,omitempty"`
+	Trust          string `json:"trust,omitempty"`
+	MessagesCount  int64  `json:"messages_count,omitempty"`
+	FirstSeenAt    string `json:"first_seen_at,omitempty"`
+	LastSeenAt     string `json:"last_seen_at,omitempty"`
+	TrustChangedAt string `json:"trust_changed_at,omitempty"`
+	TrustChangedBy string `json:"trust_changed_by,omitempty"`
+	Method         string `json:"method,omitempty"`
+}
+
+// TransferDevice is a Hadir API v1 schema.
+type TransferDevice struct {
+	ID             int64  `json:"id,omitempty"`
+	DeviceKey      string `json:"device_key,omitempty"`
+	Name           string `json:"name,omitempty"`
+	Trust          string `json:"trust,omitempty"`
+	MessagesCount  int64  `json:"messages_count,omitempty"`
+	FirstSeenAt    string `json:"first_seen_at,omitempty"`
+	LastSeenAt     string `json:"last_seen_at,omitempty"`
+	TrustChangedAt string `json:"trust_changed_at,omitempty"`
+	TrustChangedBy string `json:"trust_changed_by,omitempty"`
+}
+
+// AccountingMoney is Integer minor units in the system's own currency (never converted), and the amount as decimal text.
+type AccountingMoney struct {
+	Minor    int64  `json:"minor,omitempty"`
+	Currency string `json:"currency,omitempty"`
+	Amount   string `json:"amount,omitempty"`
+}
+
+// AccountingConnection is a Hadir API v1 schema.
+type AccountingConnection struct {
+	ID           int64    `json:"id,omitempty"`
+	System       string   `json:"system,omitempty"`
+	Name         string   `json:"name,omitempty"`
+	Status       string   `json:"status,omitempty"`
+	Capabilities []string `json:"capabilities,omitempty"`
+}
+
+// AccountingCustomer is a Hadir API v1 schema.
+type AccountingCustomer struct {
+	ID    string `json:"id,omitempty"`
+	Name  string `json:"name,omitempty"`
+	Phone string `json:"phone,omitempty"`
+	Email string `json:"email,omitempty"`
+}
+
+// AccountingBalance is a Hadir API v1 schema.
+type AccountingBalance struct {
+	Due        *AccountingMoney `json:"due,omitempty"`
+	Overdue    *AccountingMoney `json:"overdue,omitempty"`
+	AsOf       string           `json:"as_of,omitempty"`
+	ByCurrency map[string]any   `json:"by_currency,omitempty"`
+}
+
+// AccountingInvoice is a Hadir API v1 schema.
+type AccountingInvoice struct {
+	ID         string           `json:"id,omitempty"`
+	Number     string           `json:"number,omitempty"`
+	Status     string           `json:"status,omitempty"`
+	CustomerID string           `json:"customer_id,omitempty"`
+	IssuedOn   string           `json:"issued_on,omitempty"`
+	DueOn      string           `json:"due_on,omitempty"`
+	Total      *AccountingMoney `json:"total,omitempty"`
+	Due        *AccountingMoney `json:"due,omitempty"`
+	PublicURL  string           `json:"public_url,omitempty"`
+	Lines      []map[string]any `json:"lines,omitempty"`
+}
+
+// AccountingPayment is a Hadir API v1 schema.
+type AccountingPayment struct {
+	ID            string           `json:"id,omitempty"`
+	Number        string           `json:"number,omitempty"`
+	Reference     string           `json:"reference,omitempty"`
+	Status        string           `json:"status,omitempty"`
+	InvoiceIds    []string         `json:"invoice_ids,omitempty"`
+	Amount        *AccountingMoney `json:"amount,omitempty"`
+	PaymentMethod string           `json:"payment_method,omitempty"`
+	PaidAt        string           `json:"paid_at,omitempty"`
+}
+
+// AccountingCreditNote is a Hadir API v1 schema.
+type AccountingCreditNote struct {
+	ID         string           `json:"id,omitempty"`
+	Number     string           `json:"number,omitempty"`
+	InvoiceID  string           `json:"invoice_id,omitempty"`
+	Status     string           `json:"status,omitempty"`
+	CustomerID string           `json:"customer_id,omitempty"`
+	Total      *AccountingMoney `json:"total,omitempty"`
+	IssuedOn   string           `json:"issued_on,omitempty"`
+}
+
+// AccountingPaymentRecorded is a Hadir API v1 schema.
+type AccountingPaymentRecorded struct {
+	ID        string `json:"id,omitempty"`
+	Number    string `json:"number,omitempty"`
+	Duplicate bool   `json:"duplicate,omitempty"`
 }
