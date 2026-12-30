@@ -336,6 +336,13 @@ type AccountingCreditNote struct {
 	IssuedOn   string           `json:"issued_on,omitempty"`
 }
 
+// AccountingInvoiceAfterPayment is The invoice once the payment is in.
+type AccountingInvoiceAfterPayment struct {
+	ID        string           `json:"id,omitempty"`
+	Status    string           `json:"status,omitempty"`
+	AmountDue *AccountingMoney `json:"amount_due,omitempty"`
+}
+
 // AccountingPaymentRecorded is a Hadir API v1 schema.
 type AccountingPaymentRecorded struct {
 	ID        string `json:"id,omitempty"`
