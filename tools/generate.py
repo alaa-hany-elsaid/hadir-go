@@ -50,6 +50,10 @@ groups = {}
 for path, item in spec["paths"].items():
     for m in ("get", "post", "put", "patch", "delete"):
         if m in item: groups.setdefault(item[m]["tags"][0], []).append((m.upper(), path, item[m]))
+# Operations that had no body when this SDK was first released and later gained an OPTIONAL one: their method keeps
+# its first signature (nothing that builds today breaks) and a «...WithBody» method sends the body. Never shrink this list.
+GAINED_OPTIONAL_BODY = {"commercePing"}
+
 for tag, ops in groups.items():
     cls = tag.capitalize()
     body = ""
@@ -59,7 +63,7 @@ for tag, ops in groups.items():
         has_body = "requestBody" in op
         # An optional body (requestBody.required false) keeps the body-less method as it was, so code written before the
         # body existed still builds; the body goes in a «...WithBody» method next to it (Go has no optional arguments).
-        optional_body = has_body and not op["requestBody"].get("required", False)
+        optional_body = has_body and op["operationId"] in GAINED_OPTIONAL_BODY
         if has_body and not optional_body: args.append("body any")
         query = [resolve(p) for p in op.get("parameters", []) if resolve(p).get("in") == "query"]
         if query: args.append("query url.Values")

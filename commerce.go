@@ -51,12 +51,7 @@ func (r *Commerce) PutCart(ctx context.Context, id string, body any, idempotency
 }
 
 // CartRecovered: The customer bought the cart; pending reminders are cancelled. POST /api/v1/hadir/commerce/carts/{id}/recovered
-func (r *Commerce) CartRecovered(ctx context.Context, id string, idempotencyKey string) (map[string]any, error) {
-	return r.c.Request(ctx, "POST", "/commerce/carts/"+url.PathEscape(id)+"/recovered", nil, nil, idempotencyKey)
-}
-
-// CartRecoveredWithBody: The customer bought the cart; pending reminders are cancelled, with its optional body. POST /api/v1/hadir/commerce/carts/{id}/recovered
-func (r *Commerce) CartRecoveredWithBody(ctx context.Context, id string, body any, idempotencyKey string) (map[string]any, error) {
+func (r *Commerce) CartRecovered(ctx context.Context, id string, body any, idempotencyKey string) (map[string]any, error) {
 	return r.c.Request(ctx, "POST", "/commerce/carts/"+url.PathEscape(id)+"/recovered", body, nil, idempotencyKey)
 }
 
