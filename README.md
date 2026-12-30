@@ -43,9 +43,11 @@ _ = balance
 
 // Always pass your own idempotency key for a payment, and reuse it on a retry:
 // a 503 system_unavailable means it may have been written.
-_, err := client.Accounting.RecordAccountingPayment(ctx, connID, "INV/2026/00013",
+_, err := client.Accounting.RecordAccountingPayment(ctx, connID, "881",
 	map[string]any{"amount_minor": 35000, "currency": "SAR", "reference": "FT2612300001"}, "bank-FT2612300001")
 ```
+
+A payment may be any part of the open amount: more than it is refused as `payment_refused` with `details.reason` `amount_exceeds_due` and the open amount in `details.amount_due`. The answer also carries the invoice after the payment (`status`, `amount_due`). A retry with the same key returns the first answer unchanged. Events: `after` to page on from where you stopped, or `latest` for the newest N. Odoo, Zoho Books, Qoyod and Daftra ids are digits; an ERPNext id is the document name.
 
 Docs: <https://hadir.chat/en/developers/accounting>
 
