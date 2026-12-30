@@ -40,7 +40,7 @@ func (r *Commerce) GetCart(ctx context.Context, id string) (map[string]any, erro
 	return r.c.Request(ctx, "GET", "/commerce/carts/"+url.PathEscape(id), nil, nil, "")
 }
 
-// PutCart: An abandoned cart, with the customer's consent to a reminder. PUT /api/v1/hadir/commerce/carts/{id}
+// PutCart: An abandoned cart. PUT /api/v1/hadir/commerce/carts/{id}
 func (r *Commerce) PutCart(ctx context.Context, id string, body any, idempotencyKey string) (map[string]any, error) {
 	return r.c.Request(ctx, "PUT", "/commerce/carts/"+url.PathEscape(id), body, nil, idempotencyKey)
 }
