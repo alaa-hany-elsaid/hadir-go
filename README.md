@@ -31,6 +31,26 @@ _ = hadirchat.Decode(answer["order"], &order)
 _, err = c.Messaging.SendMessage(ctx, map[string]any{"conversation_id": 1842, "text": "أهلًا سارة، طلبك خرج للتوصيل اليوم."}, "")
 ```
 
+## Automation key or signed key
+
+```go
+// An automation key («مفتاح الأتمتة», Settings → API keys): bearer only, nothing is signed.
+client := hadir.NewAutomation(os.Getenv("HADIR_KEY"))
+
+// A messaging, commerce or accounting key with its signing secret: every call is signed.
+client := hadir.New(os.Getenv("HADIR_KEY"), os.Getenv("HADIR_SECRET"))
+```
+
+## Fallback send and transfer messages
+
+```go
+// When WhatsApp's 24-hour window is closed and there is no template, ask for another channel.
+msg, err := client.Messaging.SendMessage(ctx, map[string]any{"conversation_id": 1842, "text": "طلبك جاهز.", "fallback": true}, "")
+
+// Bank-transfer messages read by Hadir (needs the transfer_messages permission on the key).
+page, err := client.Messaging.ListTransferMessages(ctx, url.Values{"limit": {"20"}})
+```
+
 ## Accounting
 
 Read invoices, balances and payments from the accounting systems connected to Hadir (Odoo, ERPNext, Daftra, Qoyod, Zoho Books) with an **accounting** key, and record a payment on an invoice with a write key. **Writes work for Odoo and ERPNext only, for now.**
