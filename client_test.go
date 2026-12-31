@@ -180,3 +180,22 @@ func TestAccountingCustomerSearchSendsOneFilter(t *testing.T) {
 		t.Fatalf("query %q", q)
 	}
 }
+
+// 0.2.0: an automation key («مفتاح الأتمتة») is bearer only — no secret, no signature headers.
+func TestAutomationKeySendsTheBearerAlone(t *testing.T) {
+	f := &fake{steps: []step{{status: 201, body: `{"message":{"id":1}}`}}}
+	c := NewAutomation("hdr_test_auto", WithHTTPClient(&http.Client{Transport: f}))
+	if _, err := c.Messaging.SendMessage(context.Background(), map[string]any{"conversation_id": 7, "text": "hi"}, ""); err != nil {
+		t.Fatal(err)
+	}
+	h := f.reqs[0].Header
+	if h.Get("Authorization") != "Bearer hdr_test_auto" {
+		t.Fatalf("authorization %q", h.Get("Authorization"))
+	}
+	if h.Get("X-Hadir-Signature") != "" || h.Get("X-Hadir-Timestamp") != "" {
+		t.Fatal("an automation key must not be signed")
+	}
+	if h.Get("Idempotency-Key") == "" {
+		t.Fatal("a write needs an idempotency key")
+	}
+}

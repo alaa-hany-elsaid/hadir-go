@@ -21,7 +21,7 @@ import (
 )
 
 const (
-	Version = "0.1.1"
+	Version = "0.2.0"
 	BaseURL = "https://app.hadir.chat"
 )
 
@@ -48,7 +48,8 @@ func WithHTTPClient(h *http.Client) Option   { return func(c *Client) { c.http =
 func WithSleep(f func(time.Duration)) Option { return func(c *Client) { c.sleep = f } }
 func WithClock(f func() int64) Option        { return func(c *Client) { c.clock = f } }
 
-// New returns a client for one key and its signing secret.
+// New returns a client for one key and its signing secret; every call is signed.
+// An empty secret means an automation key: see NewAutomation.
 func New(key, secret string, opts ...Option) *Client {
 	c := &Client{key: key, secret: secret, baseURL: BaseURL, maxRetries: 3,
 		http: &http.Client{Timeout: 30 * time.Second}, sleep: time.Sleep, clock: func() int64 { return time.Now().Unix() }}
@@ -61,7 +62,10 @@ func New(key, secret string, opts ...Option) *Client {
 	return c
 }
 
-// Request makes one signed call. path is relative to /api/v1/hadir, e.g. "/commerce/orders/A-1001".
+// NewAutomation returns a client for an automation key («مفتاح الأتمتة»): bearer only, nothing is signed.
+func NewAutomation(key string, opts ...Option) *Client { return New(key, "", opts...) }
+
+// Request makes one call (signed when the client has a secret). path is relative to /api/v1/hadir, e.g. "/commerce/orders/A-1001".
 // body may be nil, a map or a struct; idempotencyKey may be empty (one is made for writes).
 func (c *Client) Request(ctx context.Context, method, path string, body any, query url.Values, idempotencyKey string) (map[string]any, error) {
 	method = strings.ToUpper(method)
@@ -103,8 +107,11 @@ func (c *Client) Request(ctx context.Context, method, path string, body any, que
 		req.Header.Set("Content-Type", "application/json")
 		req.Header.Set("Accept", "application/json")
 		req.Header.Set("User-Agent", "hadir-go/"+Version)
-		req.Header.Set("X-Hadir-Timestamp", ts)
-		req.Header.Set("X-Hadir-Signature", SignRequest(c.secret, ts, method, full, raw))
+		// An automation key is bearer only; every other key signs each attempt.
+		if c.secret != "" {
+			req.Header.Set("X-Hadir-Timestamp", ts)
+			req.Header.Set("X-Hadir-Signature", SignRequest(c.secret, ts, method, full, raw))
+		}
 		if idempotencyKey != "" {
 			req.Header.Set("Idempotency-Key", idempotencyKey)
 		}
